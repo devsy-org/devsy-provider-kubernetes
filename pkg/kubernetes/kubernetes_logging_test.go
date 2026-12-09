@@ -4,13 +4,13 @@ import (
 	"bytes"
 	"context"
 	"fmt"
-	"log/slog"
 	"os"
 	"reflect"
 	"strings"
 	"testing"
 
 	"github.com/devsy-org/devsy/pkg/log"
+	"go.uber.org/zap/zapcore"
 )
 
 const (
@@ -33,7 +33,7 @@ func TestKubectlCommandHelper(t *testing.T) {
 }
 
 func TestKubectlCommandDoesNotLogArguments(t *testing.T) {
-	logs := log.InitTestObserved(t, slog.LevelDebug)
+	logs := log.InitTestObserved(t, zapcore.DebugLevel)
 	secret := "private-command-value-846297"
 	driver := &KubernetesDriver{
 		kubectl: os.Args[0],
@@ -76,8 +76,8 @@ func TestKubectlCommandDoesNotLogArguments(t *testing.T) {
 	}
 	for _, entry := range logs.All() {
 		if entry.Message != "Run kubectl command" ||
-			strings.Contains(fmt.Sprint(entry.AttrsMap()), secret) {
-			t.Fatalf("unexpected diagnostic: %s %v", entry.Message, entry.AttrsMap())
+			strings.Contains(fmt.Sprint(entry.ContextMap()), secret) {
+			t.Fatalf("unexpected diagnostic: %s %v", entry.Message, entry.ContextMap())
 		}
 	}
 }

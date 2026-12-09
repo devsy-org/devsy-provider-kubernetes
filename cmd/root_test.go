@@ -11,6 +11,7 @@ import (
 
 	"github.com/devsy-org/devsy/pkg/log"
 	"github.com/spf13/cobra"
+	"go.uber.org/zap/zapcore"
 )
 
 const (
@@ -130,12 +131,21 @@ func assertDiagnosticLevels(t *testing.T, stderr string) []string {
 		if !ok || !hasMessage || record["ts"] == nil {
 			t.Fatalf("missing diagnostic fields: %v", record)
 		}
+		// Core's zap encoder renders trace as "Level(-2)".
+		if level == traceLevel().String() {
+			level = log.LevelTraceName
+		}
 		if !strings.Contains(msg, level+"-canary") {
 			t.Fatalf("unexpected diagnostic: %v", record)
 		}
 		levels = append(levels, level)
 	}
 	return levels
+}
+
+func traceLevel() zapcore.Level {
+	level, _ := log.LevelFromString(log.LevelTraceName)
+	return level
 }
 
 func newLoggingProbeCommand(t *testing.T) *exec.Cmd {
@@ -157,7 +167,7 @@ func serveLoggingProbe() {
 			if _, err := fmt.Fprint(os.Stdout, "protocol-output"); err != nil {
 				return err
 			}
-			log.Trace("trace-canary")
+			log.Underlying().Log(traceLevel(), "trace-canary")
 			log.Debug("debug-canary")
 			log.Info("info-canary " + os.Getenv("PROVIDER_TEST_TOKEN"))
 			log.Warn("warn-canary")
