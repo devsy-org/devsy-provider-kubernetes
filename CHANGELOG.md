@@ -1,5 +1,26 @@
 # Changelog
 
+## [1.2.2](https://github.com/devsy-org/devsy-provider-kubernetes/compare/v1.2.1...v1.2.2) (2026-12-09)
+
+
+### Bug Fixes
+
+* **log:** restore DEVSY_DEBUG fallback for log level resolution ([#58](https://github.com/devsy-org/devsy-provider-kubernetes/issues/58)) ([76b8aa2](https://github.com/devsy-org/devsy-provider-kubernetes/commit/76b8aa296644024b09c9ae229eb237f67c1cd8f9))
+
+## [1.2.1](https://github.com/devsy-org/devsy-provider-kubernetes/compare/v1.2.0...v1.2.1) (2026-10-19)
+
+
+### Bug Fixes
+
+* **deps:** update kubernetes monorepo to v0.36.2 ([#23](https://github.com/devsy-org/devsy-provider-kubernetes/issues/23)) ([6e63c67](https://github.com/devsy-org/devsy-provider-kubernetes/commit/6e63c679092633fb33572789f9580bd6b322ec68))
+
+## [1.2.0](https://github.com/devsy-org/devsy-provider-kubernetes/compare/v1.1.0...v1.2.0) (2026-06-26)
+
+
+### Miscellaneous Chores
+
+* release 1.2.0 ([#16](https://github.com/devsy-org/devsy-provider-kubernetes/issues/16)) ([68edf66](https://github.com/devsy-org/devsy-provider-kubernetes/commit/68edf660ce477ec18e77a24b5aed9168f8e53896))
+
 ## [1.1.0](https://github.com/devsy-org/devsy-provider-kubernetes/compare/v1.0.0...v1.1.0) (2026-04-20)
 
 

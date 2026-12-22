@@ -6,7 +6,6 @@ import (
 	"fmt"
 	"io"
 	"os/exec"
-	"strings"
 
 	"github.com/devsy-org/devsy-provider-kubernetes/pkg/options"
 	"github.com/devsy-org/devsy/pkg/command"
@@ -171,7 +170,7 @@ func (k *KubernetesDriver) getDevContainerPvc(
 	if err != nil {
 		return nil, nil, fmt.Errorf("unmarshal pvc: %w", err)
 	} else if pvc.Annotations == nil ||
-		pvc.Annotations[DevPodInfoAnnotation] == "" {
+		pvc.Annotations[DevsyInfoAnnotation] == "" {
 		return nil, nil, fmt.Errorf(
 			"pvc is missing dev container info annotation",
 		)
@@ -180,7 +179,7 @@ func (k *KubernetesDriver) getDevContainerPvc(
 	// get container info
 	containerInfo := &DevContainerInfo{}
 	err = json.Unmarshal(
-		[]byte(pvc.GetAnnotations()[DevPodInfoAnnotation]),
+		[]byte(pvc.GetAnnotations()[DevsyInfoAnnotation]),
 		containerInfo,
 	)
 	if err != nil {
@@ -202,7 +201,7 @@ func (k *KubernetesDriver) buildCmd(ctx context.Context, args []string) *exec.Cm
 		newArgs = append(newArgs, "--context", k.context)
 	}
 	newArgs = append(newArgs, args...)
-	log.Debugf("Run command: %s %s", k.kubectl, strings.Join(newArgs, " "))
+	log.Debug("Run kubectl command")
 	//nolint:gosec // kubectl path is from trusted configuration
 	return exec.CommandContext(ctx, k.kubectl, newArgs...)
 }
